@@ -1,0 +1,37 @@
+(ns {{top/ns}}.{{main/ns}}.app.main
+  "CLI entry point for the {{main}} daemon."
+  (:gen-class)
+  (:require
+   [{{top/ns}}.{{main/ns}}.app.config :as config]
+   [lambdaisland.cli :as cli]))
+
+(defn run-cmd
+  "Start the {{main}} daemon service"
+  [_]
+  (config/start!)
+  ;; Block forever — components run on daemon threads.
+  @(promise))
+
+(defn show-config-cmd
+  "Show current configuration and its sources"
+  [_]
+  (config/load!)
+  ((requiring-resolve 'clojure.pprint/print-table)
+   (for [[k {:keys [val source]}] (config/entries)]
+     {"key" k "value" val "source" source})))
+
+(def commands
+  ["run"         #'run-cmd
+   "show-config" #'show-config-cmd])
+
+(def flags
+  ["-v, --verbose" "Increase verbosity"
+   "-h, --help"    "Show help text for a (sub-)command"])
+
+(defn -main [& args]
+  (cli/dispatch*
+   {:name     "{{main}}"
+    :init     {}
+    :flags    flags
+    :commands commands}
+   args))

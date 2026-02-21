@@ -1,0 +1,40 @@
+(ns user
+  "REPL development helpers. Load this namespace automatically via :dev alias.")
+
+(defn go
+  "Start the system."
+  []
+  (try
+    ((requiring-resolve '{{top/ns}}.{{main/ns}}.app.config/start!))
+    (catch Exception e
+      (println e)))
+  ((requiring-resolve '{{top/ns}}.{{main/ns}}.app.config/print-table)))
+
+(defn refresh
+  "Reload changed namespaces and restart the system."
+  []
+  ((requiring-resolve 'clojure.tools.namespace.repl/set-refresh-dirs)
+   (clojure.java.io/file "src")
+   (clojure.java.io/file "test"))
+  ((requiring-resolve '{{top/ns}}.{{main/ns}}.app.config/refresh)))
+
+(defn stop!
+  "Stop the running system."
+  []
+  ((requiring-resolve '{{top/ns}}.{{main/ns}}.app.config/stop!)))
+
+(defn error
+  "Return the last component error, or *e."
+  []
+  (or ((requiring-resolve '{{top/ns}}.{{main/ns}}.app.config/error))
+      *e))
+
+(defn component
+  "Look up a running component by keyword id."
+  [id]
+  ((requiring-resolve '{{top/ns}}.{{main/ns}}.app.config/component) id))
+
+(defn restart!
+  "Restart one or more components by keyword id."
+  [& ks]
+  ((requiring-resolve '{{top/ns}}.{{main/ns}}.app.config/restart!) ks))

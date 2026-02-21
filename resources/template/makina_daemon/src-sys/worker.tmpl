@@ -1,0 +1,17 @@
+(ns {{top/ns}}.{{main/ns}}.system.worker
+  "Example Makina component. Replace with your actual daemon logic."
+  (:require
+   [{{top/ns}}.{{main/ns}}.util.log :as log]))
+
+(defn start [opts]
+  ;; TODO: start your background work here.
+  ;; The map you return becomes the component's running state,
+  ;; passed as the argument to stop.
+  (log/info "Worker started" opts)
+  {})
+
+(def component
+  {:start start
+   :stop  (fn [_state]
+            ;; TODO: clean up resources (threads, connections, …) here.
+            (log/info "Worker stopped"))})

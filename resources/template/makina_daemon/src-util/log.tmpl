@@ -1,0 +1,18 @@
+(ns {{top/ns}}.{{main/ns}}.util.log
+  "Application logging via Telemere.
+
+  Usage:
+    (require '[{{top/ns}}.{{main/ns}}.util.log :as log])
+
+    (log/info \"Server starting\" {:port 8080})
+    (log/error \"Query failed\" {:query sql :error e})
+
+  Thin wrapper so the logging backend can be swapped without
+  touching every call site."
+  (:require [taoensso.telemere :as tel]))
+
+(defmacro trace [msg & [data]] `(tel/log! {:level :trace :msg ~msg :data ~data}))
+(defmacro debug [msg & [data]] `(tel/log! {:level :debug :msg ~msg :data ~data}))
+(defmacro info  [msg & [data]] `(tel/log! {:level :info  :msg ~msg :data ~data}))
+(defmacro warn  [msg & [data]] `(tel/log! {:level :warn  :msg ~msg :data ~data}))
+(defmacro error [msg & [data]] `(tel/log! {:level :error :msg ~msg :data ~data}))

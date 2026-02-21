@@ -1,0 +1,46 @@
+{:description "A Makina + lambdaisland/config CLI daemon service."
+ ;; Override on the command line with :company '"Acme Corp"'
+ :company "My Company"
+ :transform
+ [;; dev/user.clj REPL helpers
+  ["dev"        "dev"
+   {"user.tmpl"        "user.clj"}
+   :only]
+
+  ;; deps.edn at project root
+  ["deps"       ""
+   {"deps.tmpl"        "deps.edn"}
+   :only]
+
+  ;; tests.edn (kaocha) at project root
+  ["tests-cfg"  ""
+   {"tests.tmpl"       "tests.edn"}
+   :only]
+
+  ;; Config resource files → resources/<main>/
+  ["res"        "resources/{{main/file}}"
+   {"config.tmpl"      "config.edn"
+    "dev.tmpl"         "dev.edn"
+    "system.tmpl"      "system.edn"}
+   :only]
+
+  ;; app namespace: config.clj and main.clj
+  ["src-app"    "src/{{top/file}}/{{main/file}}/app"
+   {"config.tmpl"      "config.clj"
+    "main.tmpl"        "main.clj"}
+   :only]
+
+  ;; util namespace: log.clj
+  ["src-util"   "src/{{top/file}}/{{main/file}}/util"
+   {"log.tmpl"         "log.clj"}
+   :only]
+
+  ;; system namespace: worker.clj (rename/extend for your domain)
+  ["src-sys"    "src/{{top/file}}/{{main/file}}/system"
+   {"worker.tmpl"      "worker.clj"}
+   :only]
+
+  ;; test namespace: worker_test.clj
+  ["src-test"   "test/{{top/file}}/{{main/file}}"
+   {"worker_test.tmpl" "worker_test.clj"}
+   :only]]}
